@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HASHIAN // UNKNOWN</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #090909;
+    color: #dedede;
+    font-family: "Courier New", monospace;
+    overflow-x: hidden;
+}
+
+.page {
+    width: min(100% - 28px, 650px);
+    margin: auto;
+    padding: 25px 0 40px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #777;
+    border-bottom: 1px dashed #444;
+    padding-bottom: 12px;
+}
+
+.logo {
+    color: #e12b35;
+    font-size: clamp(25px, 7vw, 43px);
+    font-weight: bold;
+    letter-spacing: -3px;
+    margin-top: 35px;
+    text-shadow: 3px 0 #551015, -2px 0 #222;
+    animation: glitch 3s infinite;
+}
+
+@keyframes glitch {
+    0%,90%,100% { transform: translateX(0); }
+    92% { transform: translateX(2px); }
+    94% { transform: translateX(-2px); }
+    96% { transform: translateX(1px); }
+}
+
+.warning {
+    color: #e12b35;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.random-text {
+    margin: 35px 0;
+    line-height: 2;
+    font-size: 13px;
+    color: #888;
+}
+
+.random-text strong { color: #eee; }
+
+.big-text {
+    font-size: clamp(30px, 10vw, 65px);
+    font-weight: bold;
+    color: #a71924;
+    line-height: .95;
+    margin: 35px 0;
+    overflow-wrap: anywhere;
+}
+
+.section {
+    border: 1px dashed #383838;
+    padding: 15px;
+    margin: 25px 0;
+    background: #101010;
+}
+
+.section-title {
+    color: #e12b35;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.status {
+    color: #aaa;
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid #292929;
+    font-size: 11px;
+}
+
+.item span:first-child {
+    color: #777;
+    flex-shrink: 0;
+}
+
+.item span:last-child {
+    color: #ddd;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.consent {
+    color: #999;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    background: #171717;
+    border: 1px solid #8f2029;
+    color: #e12b35;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #291014;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+#previewArea {
+    display: none;
+    margin-top: 20px;
+}
+
+#preview {
+    display: block;
+    width: 100%;
+    border: 1px solid #8f2029;
+    margin-top: 12px;
+}
+
+#result {
+    text-align: center;
+    color: #e12b35;
+    font-size: 12px;
+    min-height: 20px;
+    margin-top: 15px;
+}
+
+.side-note {
+    text-align: right;
+    color: #555;
+    font-size: 10px;
+    transform: rotate(-2deg);
+    margin: 25px 0;
+}
+
+.footer {
+    border-top: 1px dashed #444;
+    padding-top: 15px;
+    color: #555;
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+@media (max-width: 400px) {
+    .page { width: calc(100% - 22px); }
+    .item { font-size: 10px; }
+    .section { padding: 11px; }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+
+<body>
+
+<div class="page" id="captureTarget">
+
+    <div class="top">
+        <span>UNKNOWN SYSTEM</span>
+        <span>NO. 0007</span>
+    </div>
+
+    <div class="logo">HASHIAN.</div>
+
+    <div class="warning">
+        // SOMETHING IS NOT RIGHT
+    </div>
+
+    <div class="random-text">
+        you found this page.<br>
+        <strong>but why are you here?</strong><br>
+        nobody knows.<br>
+        maybe it's better that way.
+    </div>
+
+    <div class="big-text">
+        WHO<br>
+        IS<br>
+        HASHIAN?
+    </div>
+
+    <div class="side-note">
+        don't look for answers everywhere.
+    </div>
+
+    <div class="section">
+        <div class="section-title">
+            [ DEVICE INFORMATION ]
+        </div>
+
+        <div class="status" id="status">
+            WAITING...
+        </div>
+
+        <div id="report"></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">
+            [ PAGE CAPTURE ]
+        </div>
+
+        <div class="consent">
+            Press the button below to capture a snapshot of this page
+            immediately and review it before sending.
+        </div>
+
+        <button id="shareBtn">
+            CAPTURE PAGE
+        </button>
+
+        <div id="previewArea">
+            <div class="section-title">
+                [ PAGE PREVIEW ]
+            </div>
+
+            <div class="consent">
+                Review the page snapshot below before sending it.
+            </div>
+
+            <img id="preview" alt="Your page snapshot preview">
+
+            <button id="sendBtn">
+                SEND SNAPSHOT
+            </button>
+
+            <button id="cancelBtn">
+                CANCEL
+            </button>
+        </div>
+    </div>
+
+    <div id="result"></div>
+
+    <div class="big-text" style="font-size:clamp(25px, 8vw, 45px);">
+        YOU ARE HERE.
+    </div>
+
+    <div class="footer">
+        <span>HASHIAN // UNKNOWN</span>
+        <span>END OF PAGE.</span>
+    </div>
+
+</div>
+
+<script>
+const report = {
+    platform: navigator.platform || "Unavailable",
+    browser: getBrowser(),
+    language: navigator.language || "Unavailable",
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unavailable",
+    screen: `${screen.width} x ${screen.height}`,
+    userAgent: navigator.userAgent || "Unavailable",
+    cores: navigator.hardwareConcurrency || "Unavailable",
+    memory: navigator.deviceMemory || "Unavailable",
+    timestamp: new Date().toISOString()
+};
+
+function getBrowser() {
+    const ua = navigator.userAgent;
+
+    if (ua.includes("Edg/")) return "Microsoft Edge";
+    if (ua.includes("SamsungBrowser")) return "Samsung Browser";
+    if (ua.includes("Firefox/")) return "Firefox";
+    if (ua.includes("Chrome/")) return "Chrome";
+    if (ua.includes("Safari/")) return "Safari";
+
+    return "Unknown";
+}
+
+const labels = {
+    platform: "PLATFORM",
+    browser: "BROWSER",
+    language: "LANGUAGE",
+    timezone: "TIMEZONE",
+    screen: "SCREEN",
+    userAgent: "USER AGENT",
+    cores: "CPU CORES",
+    memory: "MEMORY (GB)",
+    timestamp: "SCAN TIME"
+};
+
+const reportArea = document.getElementById("report");
+
+for (const [key, value] of Object.entries(report)) {
+    const item = document.createElement("div");
+    item.className = "item";
+
+    const label = document.createElement("span");
+    label.textContent = labels[key];
+
+    const resultValue = document.createElement("span");
+    resultValue.textContent = value;
+
+    item.append(label, resultValue);
+    reportArea.appendChild(item);
+}
+
+const captureTarget = document.getElementById("captureTarget");
+const shareBtn = document.getElementById("shareBtn");
+const sendBtn = document.getElementById("sendBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+const previewArea = document.getElementById("previewArea");
+const preview = document.getElementById("preview");
+const status = document.getElementById("status");
+const result = document.getElementById("result");
+
+let screenshot = null;
+let sending = false;
+
+shareBtn.addEventListener("click", async () => {
+    if (typeof html2canvas !== "function") {
+        status.textContent = "CAPTURE FAILED.";
+        result.textContent = "html2canvas library failed to load.";
+        return;
+    }
+
+    shareBtn.disabled = true;
+
+    try {
+        status.textContent = "CAPTURING PAGE...";
+        result.textContent = "Rendering current page snapshot...";
+
+        const canvas = await html2canvas(captureTarget, {
+            backgroundColor: "#090909",
+            useCORS: true,
+            scale: Math.min(window.devicePixelRatio || 1, 2)
+        });
+
+        screenshot = canvas.toDataURL("image/png");
+
+        preview.src = screenshot;
+        previewArea.style.display = "block";
+
+        status.textContent = "SNAPSHOT READY.";
+        result.textContent = "Review your page snapshot before sending.";
+
+    } catch (error) {
+        console.error(error);
+        status.textContent = "CAPTURE CANCELLED.";
+        result.textContent = error.message || "Could not capture page.";
+        screenshot = null;
+        previewArea.style.display = "none";
+
+    } finally {
+        shareBtn.disabled = false;
+    }
+});
+
+sendBtn.addEventListener("click", async () => {
+    if (!screenshot || sending) return;
+
+    sending = true;
+    sendBtn.disabled = true;
+    shareBtn.disabled = true;
+
+    try {
+        status.textContent = "SENDING SNAPSHOT...";
+        result.textContent = "Sending the snapshot you approved...";
+
+        const response = await fetch("/api/report", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                consent: true,
+                report,
+                screenshot
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || data.message || "Upload failed");
+        }
+
+        status.textContent = "COMPLETED.";
+        result.textContent = "SNAPSHOT SENT.";
+
+        screenshot = null;
+        previewArea.style.display = "none";
+
+    } catch (error) {
+        console.error(error);
+        status.textContent = "ERROR.";
+        result.textContent = "Could not send snapshot. Please try again.";
+
+        sendBtn.disabled = false;
+        shareBtn.disabled = false;
+        sending = false;
+    }
+});
+
+cancelBtn.addEventListener("click", () => {
+    screenshot = null;
+    preview.src = "";
+    previewArea.style.display = "none";
+    status.textContent = "SNAPSHOT CANCELLED.";
+    result.textContent = "No snapshot was sent.";
+});
+</script>
+
+</body>
+</html>
