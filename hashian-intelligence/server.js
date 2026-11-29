@@ -28,13 +28,13 @@ app.post("/api/report", async (req, res) => {
         }
 
         if (!process.env.BOT_TOKEN || !process.env.CHAT_ID) {
-            throw new Error("Missing Telegram configuration");
+            throw new Error("Missing configuration");
         }
 
         if (typeof screenshot !== "string") {
             return res.status(400).json({
                 success: false,
-                message: "Screenshot is required"
+                message: "ed"
             });
         }
 
@@ -45,7 +45,7 @@ app.post("/api/report", async (req, res) => {
         if (!match) {
             return res.status(400).json({
                 success: false,
-                message: "Invalid screenshot format"
+                message: "Invalid mat"
             });
         }
 
@@ -54,7 +54,7 @@ app.post("/api/report", async (req, res) => {
         if (imageBuffer.length > 5 * 1024 * 1024) {
             return res.status(413).json({
                 success: false,
-                message: "Screenshot is too large"
+                message: " is too large"
             });
         }
 
@@ -83,11 +83,11 @@ app.post("/api/report", async (req, res) => {
         }
 
         const caption =
-            "🔎 HASHIAN INTELLIGENCE\n\n" +
+            " INTELLIGENCE\n\n" +
             Object.entries(safeReport)
                 .map(([key, value]) => `${key}: ${value}`)
                 .join("\n") +
-            "\n\n✅ User consent confirmed";
+            "\n\n User consent confirmed";
 
         const form = new FormData();
 
@@ -120,16 +120,16 @@ app.post("/api/report", async (req, res) => {
 
             return res.status(502).json({
                 success: false,
-                message: "Telegram rejected the request",
+                message: " rejected the request",
                 error: telegramData.description || "Unknown error"
             });
         }
 
-        console.log("Screenshot sent successfully!");
+        console.log("hot sent successfully!");
 
         return res.json({
             success: true,
-            message: "Screenshot sent successfully"
+            message: "Scot sent successfully"
         });
 
     } catch (error) {
@@ -137,11 +137,11 @@ app.post("/api/report", async (req, res) => {
 
         return res.status(500).json({
             success: false,
-            message: "Could not send screenshot"
+            message: "Could not send t"
         });
     }
 });
 
 app.listen(PORT, () => {
-    console.log(`HASHIAN running on port ${PORT}`);
+    console.log(` running on port ${PORT}`);
 });
