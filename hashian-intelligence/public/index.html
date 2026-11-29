@@ -1,12 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>HASHIAN // UNKNOWN</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -41,10 +45,11 @@ body {
     margin-top: 35px;
     text-shadow: 3px 0 #551015, -2px 0 #222;
     animation: glitch 3s infinite;
+    overflow-wrap: anywhere;
 }
 
 @keyframes glitch {
-    0%,90%,100% { transform: translateX(0); }
+    0%, 90%, 100% { transform: translateX(0); }
     92% { transform: translateX(2px); }
     94% { transform: translateX(-2px); }
     96% { transform: translateX(1px); }
@@ -63,7 +68,9 @@ body {
     color: #888;
 }
 
-.random-text strong { color: #eee; }
+.random-text strong {
+    color: #eee;
+}
 
 .big-text {
     font-size: clamp(30px, 10vw, 65px);
@@ -120,52 +127,37 @@ body {
     margin-top: 25px;
 }
 
-button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 12px;
-    background: #171717;
-    border: 1px solid #8f2029;
-    color: #e12b35;
-    font-family: inherit;
-    font-weight: bold;
-    font-size: 12px;
+.send-area {
+    text-align: center;
+    margin: 28px 0;
+}
+
+#sendImage {
+    width: 190px;
+    max-width: 75%;
     cursor: pointer;
     transition: .2s;
 }
 
-button:hover {
-    background: #291014;
+#sendImage:hover {
+    transform: rotate(-2deg) scale(1.04);
 }
 
-button:disabled {
-    opacity: .4;
-    cursor: not-allowed;
-}
-
-#previewArea {
-    display: none;
-    margin-top: 20px;
-}
-
-#preview {
-    display: block;
-    width: 100%;
-    border: 1px solid #8f2029;
-    margin-top: 12px;
+#sendImage:focus-visible {
+    outline: 2px solid #e12b35;
+    outline-offset: 5px;
 }
 
 #result {
     text-align: center;
-    color: #e12b35;
+    color: #522be1;
     font-size: 12px;
     min-height: 20px;
-    margin-top: 15px;
 }
 
 .side-note {
     text-align: right;
-    color: #555;
+    color: #4d224f;
     font-size: 10px;
     transform: rotate(-2deg);
     margin: 25px 0;
@@ -182,17 +174,24 @@ button:disabled {
 }
 
 @media (max-width: 400px) {
-    .page { width: calc(100% - 22px); }
-    .item { font-size: 10px; }
-    .section { padding: 11px; }
+    .page {
+        width: calc(100% - 22px);
+    }
+
+    .item {
+        font-size: 10px;
+    }
+
+    .section {
+        padding: 11px;
+    }
 }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 
 <body>
 
-<div class="page" id="captureTarget">
+<div class="page" id="captureArea">
 
     <div class="top">
         <span>UNKNOWN SYSTEM</span>
@@ -213,7 +212,7 @@ button:disabled {
     </div>
 
     <div class="big-text">
-        WHO<br>
+        WHسثبسقبثقO<br>
         IS<br>
         HASHIAN?
     </div>
@@ -223,6 +222,7 @@ button:disabled {
     </div>
 
     <div class="section">
+
         <div class="section-title">
             [ DEVICE INFORMATION ]
         </div>
@@ -232,41 +232,31 @@ button:disabled {
         </div>
 
         <div id="report"></div>
+
     </div>
 
-    <div class="section">
-        <div class="section-title">
-            [ PAGE CAPTURE ]
-        </div>
+    <div class="random-text">
+        <strong>ONE LAST THING.</strong><br>
+        The information above is collected
+        from your browser and device.
+    </div>
 
-        <div class="consent">
-            Press the button below to capture a snapshot of this page
-            immediately and review it before sending.
-        </div>
+    <div class="consent">
+        By clicking the image below, you agree to send
+        the displayed page screenshot and device information
+        to the person operating this service through Telegram.
+        Only this webpage will be captured, not your desktop
+        or other applications.
+    </div>
 
-        <button id="shareBtn">
-            CAPTURE PAGE
-        </button>
-
-        <div id="previewArea">
-            <div class="section-title">
-                [ PAGE PREVIEW ]
-            </div>
-
-            <div class="consent">
-                Review the page snapshot below before sending it.
-            </div>
-
-            <img id="preview" alt="Your page snapshot preview">
-
-            <button id="sendBtn">
-                SEND SNAPSHOT
-            </button>
-
-            <button id="cancelBtn">
-                CANCEL
-            </button>
-        </div>
+    <div class="send-area">
+        <img
+            src="/send.png"
+            id="sendImage"
+            alt="Agree and Send Report"
+            role="button"
+            tabindex="0"
+        >
     </div>
 
     <div id="result"></div>
@@ -282,12 +272,15 @@ button:disabled {
 
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
 <script>
 const report = {
     platform: navigator.platform || "Unavailable",
     browser: getBrowser(),
     language: navigator.language || "Unavailable",
-    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unavailable",
+    timezone:
+        Intl.DateTimeFormat().resolvedOptions().timeZone || "Unavailable",
     screen: `${screen.width} x ${screen.height}`,
     userAgent: navigator.userAgent || "Unavailable",
     cores: navigator.hardwareConcurrency || "Unavailable",
@@ -335,67 +328,41 @@ for (const [key, value] of Object.entries(report)) {
     reportArea.appendChild(item);
 }
 
-const captureTarget = document.getElementById("captureTarget");
-const shareBtn = document.getElementById("shareBtn");
-const sendBtn = document.getElementById("sendBtn");
-const cancelBtn = document.getElementById("cancelBtn");
-const previewArea = document.getElementById("previewArea");
-const preview = document.getElementById("preview");
-const status = document.getElementById("status");
+const sendImage = document.getElementById("sendImage");
 const result = document.getElementById("result");
+const status = document.getElementById("status");
 
-let screenshot = null;
 let sending = false;
 
-shareBtn.addEventListener("click", async () => {
-    if (typeof html2canvas !== "function") {
-        status.textContent = "CAPTURE FAILED.";
-        result.textContent = "html2canvas library failed to load.";
-        return;
-    }
-
-    shareBtn.disabled = true;
-
-    try {
-        status.textContent = "CAPTURING PAGE...";
-        result.textContent = "Rendering current page snapshot...";
-
-        const canvas = await html2canvas(captureTarget, {
-            backgroundColor: "#090909",
-            useCORS: true,
-            scale: Math.min(window.devicePixelRatio || 1, 2)
-        });
-
-        screenshot = canvas.toDataURL("image/png");
-
-        preview.src = screenshot;
-        previewArea.style.display = "block";
-
-        status.textContent = "SNAPSHOT READY.";
-        result.textContent = "Review your page snapshot before sending.";
-
-    } catch (error) {
-        console.error(error);
-        status.textContent = "CAPTURE CANCELLED.";
-        result.textContent = error.message || "Could not capture page.";
-        screenshot = null;
-        previewArea.style.display = "none";
-
-    } finally {
-        shareBtn.disabled = false;
-    }
-});
-
-sendBtn.addEventListener("click", async () => {
-    if (!screenshot || sending) return;
+async function sendReport() {
+    if (sending) return;
 
     sending = true;
-    sendBtn.disabled = true;
-    shareBtn.disabled = true;
+    sendImage.style.opacity = "0.4";
+    sendImage.style.pointerEvents = "none";
 
     try {
-        status.textContent = "SENDING SNAPSHOT...";
-        result.textContent = "Sending the snapshot you approved...";
+        if (typeof html2canvas !== "function") {
+            throw new Error("Screenshot library unavailable");
+        }
+
+        status.textContent = "CAPTURING PAGE...";
+        result.textContent = "Preparing screenshot...";
+
+        const canvas = await html2canvas(
+            document.getElementById("captureArea"),
+            {
+                scale: 1,
+                backgroundColor: "#090909",
+                useCORS: true,
+                logging: false
+            }
+        );
+
+        const screenshot = canvas.toDataURL("image/png");
+
+        status.textContent = "SENDING REPORT...";
+        result.textContent = "Sending screenshot to Telegram...";
 
         const response = await fetch("/api/report", {
             method: "POST",
@@ -412,32 +379,33 @@ sendBtn.addEventListener("click", async () => {
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(data.error || data.message || "Upload failed");
+            throw new Error(data.error || data.message || "Failed");
         }
 
         status.textContent = "COMPLETED.";
-        result.textContent = "SNAPSHOT SENT.";
+        result.textContent = "REPORT AND SCREENSHOT SENT.";
 
-        screenshot = null;
-        previewArea.style.display = "none";
+        sendImage.alt = "Report Sent";
 
     } catch (error) {
         console.error(error);
+
         status.textContent = "ERROR.";
-        result.textContent = "Could not send snapshot. Please try again.";
+        result.textContent = "Could not send report. Please try again.";
 
-        sendBtn.disabled = false;
-        shareBtn.disabled = false;
         sending = false;
+        sendImage.style.opacity = "1";
+        sendImage.style.pointerEvents = "auto";
     }
-});
+}
 
-cancelBtn.addEventListener("click", () => {
-    screenshot = null;
-    preview.src = "";
-    previewArea.style.display = "none";
-    status.textContent = "SNAPSHOT CANCELLED.";
-    result.textContent = "No snapshot was sent.";
+sendImage.addEventListener("click", sendReport);
+
+sendImage.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        sendReport();
+    }
 });
 </script>
 
